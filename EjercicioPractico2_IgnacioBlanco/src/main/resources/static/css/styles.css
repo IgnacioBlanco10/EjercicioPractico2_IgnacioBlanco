@@ -1,0 +1,139 @@
+/*
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/CascadeStyleSheet.css to edit this template
+*/
+/* 
+    Created on : Apr 15, 2026, 7:47:18 PM
+    Author     : nacho
+*/
+body {
+    background-color: #f4fbf4;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.navbar-custom {
+    background: linear-gradient(90deg, #66bb6a, #81c784) !important;
+}
+
+.navbar-brand,
+.nav-link,
+.navbar .btn {
+    color: white !important;
+    font-weight: 600;
+}
+
+.nav-link:hover {
+    color: #e8f5e9 !important;
+}
+
+.page-title {
+    color: #2e7d32;
+    font-weight: bold;
+}
+
+.section-card {
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    padding: 25px;
+}
+
+.table thead {
+    background-color: #66bb6a !important;
+    color: white !important;
+}
+
+.table {
+    background-color: white;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.btn-primary {
+    background-color: #66bb6a !important;
+    border-color: #66bb6a !important;
+    border-radius: 30px;
+    font-weight: 600;
+}
+
+.btn-primary:hover {
+    background-color: #57a75b !important;
+    border-color: #57a75b !important;
+}
+
+.btn-success,
+.btn-warning,
+.btn-danger,
+.btn-info,
+.btn-secondary {
+    border-radius: 30px;
+    font-weight: 600;
+}
+
+.footer-custom {
+    background: linear-gradient(90deg, #66bb6a, #81c784) !important;
+    color: white;
+    padding: 15px;
+    margin-top: 40px;
+}
+
+.badge-activo {
+    background-color: #c8e6c9;
+    color: #256029;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.badge-inactivo {
+    background-color: #ffcdd2;
+    color: #b71c1c;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.hero-box {
+    background: linear-gradient(135deg, #e8f5e9, #ffffff);
+    border-radius: 20px;
+    padding: 50px 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.icon-big {
+    font-size: 60px;
+    color: #43a047;
+}
+
+.card-option {
+    border: none;
+    border-radius: 18px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease;
+}
+
+.card-option:hover {
+    transform: translateY(-4px);
+}
+
+.card-option i {
+    font-size: 35px;
+    color: #43a047;
+}
+
+.form-label {
+    font-weight: 600;
+    color: #2e7d32;
+}
+
+.form-control,
+.form-select {
+    border-radius: 12px;
+}
+
+.login-card {
+    background-color: white;
+    border-radius: 18px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.10);
+    padding: 30px;
+}

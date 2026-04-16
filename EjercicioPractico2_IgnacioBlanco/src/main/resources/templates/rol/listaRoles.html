@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{layout/plantilla :: head}">
+        <title>Listado de Roles</title>
+    </head>
+    <body>
+        <header th:replace="~{layout/menu :: menuPrincipal}"></header>
+
+        <div class="container mt-4">
+            <div class="section-card">
+                <div class="row mb-3">
+                    <div class="col-md-8">
+                        <h2 class="page-title"><i class="bi bi-shield-lock-fill"></i> Listado de Roles</h2>
+                    </div>
+                    <div class="col-md-4 text-end">
+                        <a th:href="@{/roles/nuevo}" class="btn btn-primary">
+                            <i class="bi bi-plus-circle-fill"></i> Nuevo Rol
+                        </a>
+                    </div>
+                </div>
+
+                <table class="table table-bordered table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th style="width: 220px;">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="rol : ${roles}">
+                            <td th:text="${rol.id}"></td>
+                            <td th:text="${rol.nombre}"></td>
+                            <td>
+                                <a th:href="@{/roles/modificar/{id}(id=${rol.id})}" class="btn btn-warning btn-sm rounded-pill">
+                                    <i class="bi bi-pencil-fill"></i> Modificar
+                                </a>
+                                <a th:href="@{/roles/eliminar/{id}(id=${rol.id})}" class="btn btn-danger btn-sm rounded-pill">
+                                    <i class="bi bi-trash-fill"></i> Eliminar
+                                </a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <footer th:replace="~{layout/piePagina :: piePagina}"></footer>
+    </body>
+</html>

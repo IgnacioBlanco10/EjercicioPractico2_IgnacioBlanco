@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{layout/plantilla :: head}">
+        <title>Formulario de Usuario</title>
+    </head>
+    <body>
+        <header th:replace="~{layout/menu :: menuPrincipal}"></header>
+
+        <div class="container mt-4">
+            <div class="section-card col-md-8 offset-md-2">
+                <h2 class="page-title mb-4"><i class="bi bi-person-vcard-fill"></i> Formulario de Usuario</h2>
+
+                <form th:action="@{/usuarios/guardar}" th:object="${usuario}" method="post">
+                    <input type="hidden" th:field="*{id}"/>
+
+                    <div class="mb-3">
+                        <label class="form-label">Nombre</label>
+                        <input type="text" class="form-control" th:field="*{nombre}" required="true"/>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control" th:field="*{email}" required="true"/>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Password</label>
+                        <input type="text" class="form-control" th:field="*{password}" required="true"/>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Rol</label>
+                        <select class="form-select" th:field="*{rol}">
+                            <option value="">Seleccione un rol</option>
+                            <option th:each="rol : ${roles}"
+                                    th:value="${rol.id}"
+                                    th:text="${rol.nombre}">
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" th:field="*{ac2vo}"/>
+                        <label class="form-check-label">Activo</label>
+                    </div>
+
+                    <div class="text-center">
+                        <button type="submit" class="btn btn-success rounded-pill">
+                            <i class="bi bi-check-circle-fill"></i> Guardar
+                        </button>
+                        <a th:href="@{/usuarios}" class="btn btn-secondary rounded-pill">
+                            <i class="bi bi-arrow-left-circle-fill"></i> Regresar
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <footer th:replace="~{layout/piePagina :: piePagina}"></footer>
+    </body>
+</html>

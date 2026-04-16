@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{layout/plantilla :: head}">
+        <title>Iniciar Sesión</title>
+    </head>
+    <body>
+
+        <div class="container mt-5">
+            <div class="row">
+                <div class="col-md-4 offset-md-4">
+                    <div class="login-card">
+                        <h2 class="text-center mb-4 page-title">
+                            <i class="bi bi-box-arrow-in-right"></i> Iniciar Sesión
+                        </h2>
+
+                        <div th:if="${param.error}" class="alert alert-danger">
+                            Credenciales inválidas
+                        </div>
+
+                        <div th:if="${param.logout}" class="alert alert-success">
+                            Sesión cerrada correctamente
+                        </div>
+
+                        <form th:action="@{/login}" method="post">
+                            <div class="mb-3">
+                                <label class="form-label">Email</label>
+                                <input type="text" name="username" class="form-control" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Contraseña</label>
+                                <input type="password" name="password" class="form-control" required>
+                            </div>
+
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="bi bi-door-open-fill"></i> Ingresar
+                                </button>
+                                <a th:href="@{/registro}" class="btn btn-outline-success rounded-pill">
+                                    <i class="bi bi-person-plus-fill"></i> Crear cuenta
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{layout/plantilla :: head}">
+        <title>Detalle de Usuario</title>
+    </head>
+    <body>
+        <header th:replace="~{layout/menu :: menuPrincipal}"></header>
+
+        <div class="container mt-4">
+            <div class="section-card col-md-8 offset-md-2">
+                <h2 class="page-title mb-4"><i class="bi bi-person-badge-fill"></i> Detalle de Usuario</h2>
+
+                <table class="table table-bordered">
+                    <tr>
+                        <th>ID</th>
+                        <td th:text="${usuario.id}"></td>
+                    </tr>
+                    <tr>
+                        <th>Nombre</th>
+                        <td th:text="${usuario.nombre}"></td>
+                    </tr>
+                    <tr>
+                        <th>Email</th>
+                        <td th:text="${usuario.email}"></td>
+                    </tr>
+                    <tr>
+                        <th>Rol</th>
+                        <td th:text="${usuario.rol != null ? usuario.rol.nombre : 'Sin rol'}"></td>
+                    </tr>
+                    <tr>
+                        <th>Estado</th>
+                        <td>
+                            <span th:if="${usuario.ac2vo}" class="badge-activo">Activo</span>
+                            <span th:unless="${usuario.ac2vo}" class="badge-inactivo">Inactivo</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Fecha de creación</th>
+                        <td th:text="${usuario.fechaCreacion}"></td>
+                    </tr>
+                </table>
+
+                <div class="text-center">
+                    <a th:href="@{/usuarios}" class="btn btn-secondary rounded-pill">
+                        <i class="bi bi-arrow-left-circle-fill"></i> Regresar
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <footer th:replace="~{layout/piePagina :: piePagina}"></footer>
+    </body>
+</html>

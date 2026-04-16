@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{layout/plantilla :: head}">
+        <title>Registro de Usuario</title>
+    </head>
+    <body>
+
+        <div class="container mt-5">
+            <div class="row">
+                <div class="col-md-5 offset-md-3">
+                    <div class="login-card">
+                        <h2 class="text-center mb-4 page-title">
+                            <i class="bi bi-person-plus-fill"></i> Registro de Usuario
+                        </h2>
+
+                        <div th:if="${errorRegistro}" class="alert alert-danger" th:text="${errorRegistro}"></div>
+
+                        <form th:action="@{/registro/guardar}" th:object="${usuario}" method="post">
+
+                            <div class="mb-3">
+                                <label class="form-label">Nombre</label>
+                                <input type="text" class="form-control" th:field="*{nombre}" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-control" th:field="*{email}" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Contraseña</label>
+                                <input type="password" class="form-control" th:field="*{password}" required>
+                            </div>
+
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="bi bi-check-circle-fill"></i> Registrarse
+                                </button>
+                                <a th:href="@{/login}" class="btn btn-outline-success rounded-pill">
+                                    <i class="bi bi-arrow-left-circle-fill"></i> Ir al login
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </body>
+</html>

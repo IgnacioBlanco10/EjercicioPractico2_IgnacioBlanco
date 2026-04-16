@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{layout/plantilla :: head}">
+        <title>Formulario Evento</title>
+    </head>
+    <body>
+
+        <header th:replace="~{layout/menu :: menuPrincipal}"></header>
+
+        <div class="container mt-4">
+            <div class="section-card col-md-8 offset-md-2">
+                <h2 class="page-title mb-4"><i class="bi bi-calendar-plus-fill"></i> Formulario de Evento</h2>
+
+                <form th:action="@{/eventos/guardar}" th:object="${evento}" method="post">
+
+                    <input type="hidden" th:field="*{id}" />
+
+                    <div class="mb-3">
+                        <label class="form-label">Nombre</label>
+                        <input type="text" class="form-control" th:field="*{nombre}" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Descripción</label>
+                        <textarea class="form-control" th:field="*{descripcion}"></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Fecha</label>
+                        <input type="date" class="form-control" th:field="*{fecha}">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Capacidad</label>
+                        <input type="number" class="form-control" th:field="*{capacidad}">
+                    </div>
+
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" th:field="*{ac2vo}">
+                        <label class="form-check-label">Activo</label>
+                    </div>
+
+                    <button type="submit" class="btn btn-success rounded-pill">
+                        <i class="bi bi-check-circle-fill"></i> Guardar
+                    </button>
+                    <a th:href="@{/eventos}" class="btn btn-secondary rounded-pill">
+                        <i class="bi bi-arrow-left-circle-fill"></i> Cancelar
+                    </a>
+
+                </form>
+            </div>
+        </div>
+
+        <footer th:replace="~{layout/piePagina :: piePagina}"></footer>
+
+    </body>
+</html>

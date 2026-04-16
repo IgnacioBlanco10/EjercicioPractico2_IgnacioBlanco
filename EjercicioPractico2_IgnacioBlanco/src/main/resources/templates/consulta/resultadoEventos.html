@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{layout/plantilla :: head}">
+        <title>Resultado Eventos</title>
+    </head>
+    <body>
+
+        <header th:replace="~{layout/menu :: menuPrincipal}"></header>
+
+        <div class="container mt-4">
+            <h2 th:text="${titulo}"></h2>
+
+            <table class="table table-bordered table-hover mt-3">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Descripción</th>
+                        <th>Fecha</th>
+                        <th>Capacidad</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="evento : ${eventos}">
+                        <td th:text="${evento.id}"></td>
+                        <td th:text="${evento.nombre}"></td>
+                        <td th:text="${evento.descripcion}"></td>
+                        <td th:text="${evento.fecha}"></td>
+                        <td th:text="${evento.capacidad}"></td>
+                        <td th:text="${evento.ac2vo ? 'Activo' : 'Inactivo'}"></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <a th:href="@{/consultas}" class="btn btn-secondary">Volver</a>
+        </div>
+
+        <footer th:replace="~{layout/piePagina :: piePagina}"></footer>
+
+    </body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{layout/plantilla :: head}">
+        <title>Consultas</title>
+    </head>
+    <body>
+
+        <header th:replace="~{layout/menu :: menuPrincipal}"></header>
+
+        <div class="container mt-4">
+            <h2 class="page-title mb-4"><i class="bi bi-bar-chart-fill"></i> Consultas Avanzadas</h2>
+
+            <div class="card mb-4 section-card">
+                <div class="card-header"><i class="bi bi-funnel-fill"></i> Buscar eventos por estado</div>
+                <div class="card-body">
+                    <form th:action="@{/consultas/eventos-estado}" method="get">
+                        <div class="mb-3">
+                            <label class="form-label">Estado</label>
+                            <select name="ac2vo" class="form-select">
+                                <option value="true">Activos</option>
+                                <option value="false">Inactivos</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary rounded-pill">
+                            <i class="bi bi-search"></i> Consultar
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card mb-4 section-card">
+                <div class="card-header"><i class="bi bi-calendar-range-fill"></i> Buscar eventos por rango de fechas</div>
+                <div class="card-body">
+                    <form th:action="@{/consultas/eventos-fechas}" method="get">
+                        <div class="mb-3">
+                            <label class="form-label">Fecha inicio</label>
+                            <input type="date" name="fechaInicio" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Fecha fin</label>
+                            <input type="date" name="fechaFin" class="form-control" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary rounded-pill">
+                            <i class="bi bi-search"></i> Consultar
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card mb-4 section-card">
+                <div class="card-header"><i class="bi bi-people-fill"></i> Buscar usuarios por rol</div>
+                <div class="card-body">
+                    <form th:action="@{/consultas/usuarios-rol}" method="get">
+                        <div class="mb-3">
+                            <label class="form-label">Rol</label>
+                            <select name="nombreRol" class="form-select">
+                                <option value="ADMIN">ADMIN</option>
+                                <option value="ORGANIZADOR">ORGANIZADOR</option>
+                                <option value="CLIENTE">CLIENTE</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary rounded-pill">
+                            <i class="bi bi-search"></i> Consultar
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card mb-4 section-card">
+                <div class="card-header"><i class="bi bi-123"></i> Contar eventos activos</div>
+                <div class="card-body">
+                    <form th:action="@{/consultas/contar-eventos-activos}" method="get">
+                        <button type="submit" class="btn btn-success rounded-pill">
+                            <i class="bi bi-bar-chart-line-fill"></i> Ver cantidad
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <footer th:replace="~{layout/piePagina :: piePagina}"></footer>
+
+    </body>
+</html>

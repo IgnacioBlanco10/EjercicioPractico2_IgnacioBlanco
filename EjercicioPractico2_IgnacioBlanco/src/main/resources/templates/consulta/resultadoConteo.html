@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{layout/plantilla :: head}">
+        <title>Resultado Conteo</title>
+    </head>
+    <body>
+
+        <header th:replace="~{layout/menu :: menuPrincipal}"></header>
+
+        <div class="container mt-4 text-center">
+            <h2 th:text="${titulo}"></h2>
+            <div class="alert alert-info mt-4">
+                <h4>Total de eventos activos: <span th:text="${totalActivos}"></span></h4>
+            </div>
+            <a th:href="@{/consultas}" class="btn btn-secondary">Volver</a>
+        </div>
+
+        <footer th:replace="~{layout/piePagina :: piePagina}"></footer>
+
+    </body>
+</html>
